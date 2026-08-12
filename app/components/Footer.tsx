@@ -5,15 +5,13 @@ export default function Footer() {
     <footer className="border-t border-line bg-ink-soft">
       <div className="section-shell flex flex-col items-start gap-8 py-14 md:flex-row md:items-center md:justify-between md:py-16">
         <div className="flex items-center gap-4">
-          <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-line">
-            <Image
-              src="/images/general/general-01.jpg"
-              alt="㈜새두레 로고"
-              fill
-              sizes="48px"
-              className="object-cover"
-            />
-          </div>
+          <Image
+            src="/images/general/logo.webp"
+            alt="㈜새두레 로고"
+            width={400}
+            height={556}
+            className="h-14 w-auto shrink-0"
+          />
           <div>
             <p className="font-serif text-lg font-bold text-paper">
               ㈜새두레{" "}

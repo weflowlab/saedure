@@ -14,20 +14,20 @@ export default function About() {
       >
         <div className="absolute inset-y-0 left-0 w-1/2">
           <Image
-            src="/images/press/press-01.jpg"
+            src="/images/press/press-01.webp"
             alt=""
             fill
             sizes="50vw"
-            className="object-cover opacity-[0.07] grayscale"
+            className="object-cover opacity-[0.13] grayscale"
           />
         </div>
         <div className="absolute inset-y-0 right-0 w-1/2">
           <Image
-            src="/images/press/press-02.jpg"
+            src="/images/press/press-02.webp"
             alt=""
             fill
             sizes="50vw"
-            className="object-cover opacity-[0.07] grayscale"
+            className="object-cover opacity-[0.13] grayscale"
           />
         </div>
         {/* Fade the texture into the cream ground so text stays crisp */}
@@ -56,7 +56,7 @@ export default function About() {
           />
           <div>
             <p className="font-serif text-6xl font-bold leading-none text-brand md:text-8xl">
-              2025
+              2026
             </p>
             <p className="mt-4 text-sm tracking-[0.2em] text-paper-dim">
               ㈜새두레
@@ -135,13 +135,13 @@ export default function About() {
             </div>
           </div>
 
-          {/* Archival imagery */}
+          {/* Archival imagery — lg에서는 왼쪽 텍스트 높이에 맞춰 늘어남 */}
           <div className="lg:col-span-5">
-            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-1">
-              <figure>
-                <div className="relative aspect-[3/4] overflow-hidden border border-line bg-ink-soft">
+            <div className="grid gap-10 sm:grid-cols-2 lg:flex lg:h-full lg:flex-col">
+              <figure className="lg:flex lg:flex-1 lg:flex-col">
+                <div className="relative aspect-[3/4] overflow-hidden border border-line bg-ink-soft lg:aspect-auto lg:min-h-[18rem] lg:flex-1">
                   <Image
-                    src="/images/people/people-01.jpg"
+                    src="/images/people/people-01.webp"
                     alt="악기들이 놓인 연습실을 배경으로 정면을 바라보는 이종구 교수의 인물 사진"
                     fill
                     sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
@@ -154,9 +154,9 @@ export default function About() {
               </figure>
 
               <figure>
-                <div className="relative aspect-[3/4] overflow-hidden border border-line bg-ink-soft">
+                <div className="relative aspect-[1414/1223] overflow-hidden border border-line bg-ink-soft">
                   <Image
-                    src="/images/press/press-02.jpg"
+                    src="/images/press/press-02.webp"
                     alt="1992년 독일 바덴 국립극장에서 공연된 이종구 오페라 '귀향하는 여인들'을 호평한 독일 신문 기사"
                     fill
                     sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
@@ -169,10 +169,10 @@ export default function About() {
                 </figcaption>
               </figure>
 
-              <figure className="sm:col-span-2 lg:col-span-1">
-                <div className="relative aspect-[16/10] overflow-hidden border border-line bg-ink-soft">
+              <figure className="sm:col-span-2 lg:flex lg:flex-1 lg:flex-col">
+                <div className="relative aspect-[16/10] overflow-hidden border border-line bg-ink-soft lg:aspect-auto lg:min-h-[14rem] lg:flex-1">
                   <Image
-                    src="/images/performance/performance-02.jpg"
+                    src="/images/performance/performance-02.webp"
                     alt="태극 문양 휘장과 흰 천막 무대 앞에서 한복 차림의 무용수들이 팔을 벌려 군무를 펼치는 공연 장면"
                     fill
                     sizes="(min-width: 1024px) 30vw, (min-width: 640px) 90vw, 100vw"

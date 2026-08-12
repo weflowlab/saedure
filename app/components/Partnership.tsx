@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const partners = [
   {
     number: "01",
@@ -47,7 +49,7 @@ const worlds = [
     accent: false,
   },
   {
-    name: "SAE DURE",
+    name: "SAE DU RE",
     role: "Creative Direction",
     description: "역사·문화·음악·공연을 연결하는 콘텐츠 기획과 제작",
     accent: true,
@@ -150,16 +152,43 @@ export default function Partnership() {
             </p>
 
             <div className="mt-10 grid gap-8 md:grid-cols-2 md:items-center md:gap-14">
-              {/* TODO: KIMANDHIM.de 이미지 준비되면 교체 */}
-              <div className="flex aspect-video items-center justify-center border border-line bg-ink-raise">
-                <p className="font-serif text-xl font-bold tracking-[0.16em] text-paper-dim md:text-2xl">
-                  KIMANDHIM.de
+              <div className="space-y-4">
+                <div className="relative aspect-[21/10] overflow-hidden rounded-lg border border-line bg-ink-raise">
+                  <Image
+                    src="/images/Partnership/kimandhim-01.webp"
+                    alt="독일 협력사 KIMANDHIM.de"
+                    fill
+                    sizes="(min-width: 768px) 45vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="relative aspect-[21/10] overflow-hidden rounded-lg border border-line bg-ink-raise">
+                  <Image
+                    src="/images/Partnership/kimandhim-02.webp"
+                    alt="KIMANDHIM.de 작업 소개"
+                    fill
+                    sizes="(min-width: 768px) 45vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+              <div className="space-y-5 text-base leading-loose text-paper-dim md:text-lg">
+                <p>
+                  KIMANDHIM은 독일에 기반을 둔 모션 디자인·애니메이션
+                  스튜디오로, 15년 이상 영화와 TV, 브랜드 필름, 이벤트 영상과
+                  프로젝션 맵핑에 이르는 폭넓은 영역에서 작업해 왔습니다.
+                  Pepsi, Nivea, Amazon Music, TikTok 등 글로벌 브랜드와의 협업
+                  경험을 바탕으로 유럽 시장에 대한 감각과 네트워크를 갖추고
+                  있습니다.
+                </p>
+                <p>
+                  ㈜새두레는 유럽권 홍보와 기술을 도입하기 위하여 독일의
+                  KIMANDHIM회사와 협력체계를 맺고 있습니다. 《백강만엽》을
+                  비롯한 새두레의 공연 콘텐츠가 유럽의 관객과 만나는 길목에서,
+                  KIMANDHIM의 영상 언어가 새두레의 시각 커뮤니케이션을 함께
+                  만들어갑니다.
                 </p>
               </div>
-              <p className="text-base leading-loose text-paper-dim md:text-lg">
-                우리 회사는 유럽권 홍보와 기술을 도입하기 위하여 독일의
-                KIMANDHIM회사와 협력체계를 맺고 있습니다.
-              </p>
             </div>
           </article>
         </div>

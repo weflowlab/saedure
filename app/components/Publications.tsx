@@ -4,11 +4,11 @@ const featuredBook = {
   title: "SOUNDING KOREA",
   subtitle: "Music, Culture, and the Making of a Nation",
   label: "스위스 출판 예정",
-  author: "Prof. Zong-gu Yi (이종구)",
+  author: "Prof. Zong-gu Yi",
   description:
     "한국의 선사시대로부터 시작하여 근·현대 속의 전통음악과 민속문화, 공연예술과 대중문화, 그리고 K문화와 미래음악까지 한국인이 축적해 온 문화적 기억을 지속적으로 탐구한 영어책입니다.",
   cover: {
-    src: "/images/books/books-06.jpg",
+    src: "/images/books/books-06.webp",
     alt: "태극 문양이 있는 노란 표지의 영문 저서 'Sounding Korea: Music, Culture, and the Making of a Nation' 실물 책 사진",
   },
 };
@@ -27,7 +27,7 @@ const books: Book[] = [
     description:
       "백제의 역사와 문화, 그리고 그동안 충분히 조명되지 않았던 백제 음악의 실체를 탐구한 연구서. 이 책은 백제의 음악문화가 중국과 일본을 비롯한 동아시아 문화교류 속에서 어떠한 역할을 했는지를 살피며, 한국 고대음악사의 새로운 시각을 제시합니다.",
     cover: {
-      src: "/images/books/books-07.jpg",
+      src: "/images/books/books-07.webp",
       alt: "자개 장식이 새겨진 백제 전통 현악기 사진이 담긴 『아무도 말하지 않은 백제 그리고 음악』 책 표지",
     },
   },
@@ -37,6 +37,49 @@ const books: Book[] = [
     description:
       "산업혁명 이후 사회와 기술의 변화가 음악과 예술의 창작환경을 어떻게 변화시켜 왔는지를 살펴본 연구. 기술의 발전이 예술을 단순히 변화시키는 외부적 요인이 아니라, 새로운 예술형식과 창작방식을 만들어내는 중요한 동력이 될 수 있음을 탐구합니다. 이러한 관점은 오늘날 AI·XR과 공연예술의 융합을 바라보는 새두레의 철학과도 연결됩니다.",
     cover: null,
+  },
+];
+
+const archive = [
+  {
+    title: "『순백의 선율 속에』",
+    note: "민족음악 선구자 채동선 일대기",
+    cover: {
+      src: "/images/books/books-01.webp",
+      alt: "청록색 악보 배경과 호수의 일몰 사진이 담긴 『순백의 선율 속에』 책 표지",
+    },
+  },
+  {
+    title: "『옴니아르스 Omnia Ars』",
+    note: "음악통합이론서 (공동 집필)",
+    cover: {
+      src: "/images/books/books-02.webp",
+      alt: "피아노 현 위에 서예풍 악보 그래픽이 얹힌 『옴니아르스』 제1권 표지",
+    },
+  },
+  {
+    title: "『20세기 시대정신과 현대음악』",
+    note: "한양대학교 출판부",
+    cover: {
+      src: "/images/books/books-03.webp",
+      alt: "노란 바탕에 빨강·파랑·노랑 줄무늬 추상 그래픽의 『20세기 시대정신과 현대음악』 책 표지",
+    },
+  },
+  {
+    title: "『악기 백과』",
+    note: "국악기·서양 악기 종합 이론서",
+    cover: {
+      src: "/images/books/books-04.webp",
+      alt: "국악기와 서양 악기를 사전식으로 엮은 『악기 백과』 연노랑 표지",
+    },
+  },
+  {
+    title: "『음악의 형식』",
+    note: "Formenlehre der Musik (번역)",
+    cover: {
+      src: "/images/books/books-05.webp",
+      alt: "청록 바탕에 음파 모양 그래픽이 그려진 『음악의 형식』 책 표지",
+    },
   },
 ];
 
@@ -148,18 +191,40 @@ export default function Publications() {
           ))}
         </div>
 
-        <p className="mt-14 max-w-3xl text-base leading-loose text-paper-dim md:text-lg">
-          이러한 연구의 결과는 책과 논문에 머무르지 않고 공연, 음악, 영상, XR
-          콘텐츠 등 새로운 형태의 문화콘텐츠로 확장되고 있습니다.
+        {/* Archive: 그 외 저서들 */}
+        <div className="mt-16 grid grid-cols-2 gap-8 sm:grid-cols-3 md:mt-20 lg:grid-cols-5">
+          {archive.map((book) => (
+            <figure key={book.title}>
+              <div className="relative aspect-[3/4] overflow-hidden border border-line bg-ink-soft">
+                <Image
+                  src={book.cover.src}
+                  alt={book.cover.alt}
+                  fill
+                  sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="mt-3">
+                <p className="min-h-[2.7em] font-serif text-base font-bold leading-snug text-paper">
+                  {book.title}
+                </p>
+                <p className="mt-1 text-sm text-paper-dim">{book.note}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <p className="mt-14 whitespace-nowrap text-base leading-loose text-paper-dim max-md:whitespace-normal md:text-lg">
+          이러한 연구의 결과는 책과 논문에 머무르지 않고 공연, 음악, 영상, XR 콘텐츠 등 새로운 형태의 문화콘텐츠로 확장되고 있습니다.
         </p>
 
         {/* From research to performance */}
         <div className="mt-20 border border-line bg-ink-soft p-8 md:mt-24 md:p-12">
-          <p className="font-serif text-xl font-bold tracking-[0.1em] text-paper md:text-2xl">
+          <p className="text-center font-serif text-xl font-bold tracking-[0.1em] text-paper md:text-2xl">
             FROM RESEARCH TO PERFORMANCE
           </p>
 
-          <ol className="mt-10 flex flex-col gap-4 md:flex-row md:items-center md:gap-5">
+          <ol className="mt-10 flex flex-col items-center gap-4 md:flex-row md:justify-center md:gap-5">
             {flow.map((step, i) => (
               <li key={step} className="flex items-center gap-4 md:gap-5">
                 <span
@@ -180,11 +245,14 @@ export default function Publications() {
             ))}
           </ol>
 
-          <p className="mt-10 max-w-3xl text-base leading-loose text-paper-dim md:text-lg">
+          <p className="mx-auto mt-10 max-w-5xl text-center text-base leading-loose text-paper-dim md:text-lg">
             새두레에게 연구와 공연은 서로 다른 영역이 아닙니다. 역사와 문화를
-            연구하고, 그 안에서 새로운 의미를 발견하고, 이를 예술적으로
-            해석하여, 공연과 디지털 콘텐츠로 창조하고, 궁극적으로 세계와 공유할
-            수 있는 문화콘텐츠로 발전시키는 것, 이것이 새두레가 지향하는
+            연구하고, 그 안에서 새로운 의미를 발견하고,{" "}
+            <br className="hidden lg:block" />
+            이를 예술적으로 해석하여, 공연과 디지털 콘텐츠로 창조하고,
+            궁극적으로 세계와{" "}
+            <br className="hidden lg:block" />
+            공유할 수 있는 문화콘텐츠로 발전시키는 것, 이것이 새두레가 지향하는
             문화콘텐츠 창작의 순환구조입니다.
           </p>
         </div>

@@ -4,13 +4,13 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const NAV_ITEMS = [
-  { label: "홈", en: "Home", href: "#top" },
-  { label: "새두레의 뿌리", en: "Roots", href: "#about" },
-  { label: "프로젝트", en: "Projects", href: "#projects" },
-  { label: "백강만엽", en: "Baekgang", href: "#baekgang" },
-  { label: "협업체계", en: "Partners", href: "#partners" },
-  { label: "출판물", en: "Publications", href: "#publications" },
-  { label: "문의", en: "Contact", href: "#contact" },
+  { label: "홈", en: "HOME" },
+  { label: "새두레의 뿌리", en: "ABOUT SAEDURE" },
+  { label: "프로젝트", en: "PROJECTS" },
+  { label: "백강만엽", en: "BAEKGANG MANYEOP" },
+  { label: "협업체계", en: "PARTNERSHIP" },
+  { label: "출판물", en: "PUBLICATIONS" },
+  { label: "문의", en: "CONTACT" },
 ];
 
 export default function Header() {
@@ -22,6 +22,12 @@ export default function Header() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // 새로고침 시 항상 맨 위에서 시작
+  useEffect(() => {
+    window.history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
   }, []);
 
   useEffect(() => {
@@ -40,48 +46,48 @@ export default function Header() {
       }`}
     >
       <div className="section-shell flex h-16 items-center justify-between md:h-20">
-        <a
-          href="#top"
-          className="flex items-center gap-3"
-          onClick={() => setMenuOpen(false)}
+        <button
+          type="button"
+          aria-label="페이지 맨 위로"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="flex cursor-pointer items-center gap-3"
         >
-          <span className="relative block h-10 w-10 shrink-0 overflow-hidden rounded">
-            <Image
-              src="/images/general/general-01.jpg"
-              alt="새두레 로고"
-              fill
-              sizes="40px"
-              className="object-cover"
-            />
-          </span>
+          <Image
+            src="/images/general/logo.webp"
+            alt="새두레 로고"
+            width={400}
+            height={556}
+            className="h-10 w-auto shrink-0"
+          />
           <span className="flex items-baseline gap-2">
-            <span className="font-serif text-xl font-bold tracking-tight text-paper">
-              새<span className="text-brand">두</span>레
+            <span className="font-serif text-xl font-bold tracking-tight text-brand">
+              새두레
             </span>
             <span className="hidden text-[0.65rem] font-medium uppercase tracking-[0.22em] text-paper-faint sm:inline">
               SaeDuRe
             </span>
           </span>
-        </a>
+        </button>
 
-        {/* Desktop nav */}
-        <nav className="hidden items-center gap-6 md:flex lg:gap-7">
+        {/* Desktop nav (표시용, 클릭 이동 없음) */}
+        <nav className="hidden flex-nowrap items-center gap-6 md:flex lg:gap-8">
           {NAV_ITEMS.map((item, index) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="group flex items-baseline gap-1.5 transition-colors"
+            <span
+              key={item.label}
+              className="flex flex-col items-center gap-0.5 whitespace-nowrap"
             >
-              <span className="text-[0.65rem] font-semibold tracking-[0.12em] text-brand">
-                {String(index + 1).padStart(2, "0")}
+              <span className="flex items-baseline gap-1.5">
+                <span className="text-[0.65rem] font-semibold tracking-[0.12em] text-brand">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="text-base font-medium text-paper-dim">
+                  {item.label}
+                </span>
               </span>
-              <span className="text-base font-medium text-paper-dim transition-colors group-hover:text-paper">
-                {item.label}
-              </span>
-              <span className="hidden text-[0.6rem] uppercase tracking-[0.16em] text-paper-faint xl:inline">
+              <span className="text-[0.6rem] font-medium uppercase tracking-[0.14em] text-paper-faint">
                 {item.en}
               </span>
-            </a>
+            </span>
           ))}
         </nav>
 
@@ -113,7 +119,7 @@ export default function Header() {
         </button>
       </div>
 
-      {/* Mobile fullscreen overlay */}
+      {/* Mobile fullscreen overlay (표시용, 클릭 이동 없음) */}
       <div
         className={`fixed inset-0 z-40 flex flex-col bg-ink transition-opacity duration-300 md:hidden ${
           menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
@@ -121,17 +127,18 @@ export default function Header() {
       >
         <nav className="section-shell flex flex-1 flex-col justify-center gap-2">
           {NAV_ITEMS.map((item, index) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={() => setMenuOpen(false)}
-              className="border-b border-line py-4 font-serif text-2xl text-paper transition-colors hover:text-brand-soft"
+            <span
+              key={item.label}
+              className="border-b border-line py-4 font-serif text-2xl text-paper"
             >
               <span className="mr-4 text-xs font-semibold tracking-[0.28em] text-brand">
                 {String(index + 1).padStart(2, "0")}
               </span>
               {item.label}
-            </a>
+              <span className="ml-3 text-xs uppercase tracking-[0.14em] text-paper-faint">
+                {item.en}
+              </span>
+            </span>
           ))}
         </nav>
         <p className="section-shell pb-10 text-xs uppercase tracking-[0.28em] text-paper-faint">

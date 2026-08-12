@@ -41,16 +41,15 @@ export default function Projects() {
         <h2 className="mt-4 font-serif text-3xl font-bold md:text-5xl">
           역사와 문화의 기억을 미래의 예술로
         </h2>
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper-dim md:text-lg">
-          역사와 문화의 기억을 미래의 예술로 창조하려는 ㈜새두레는 다음과 같은
-          프로젝트들을 구상하고 있다.
+        <p className="mt-6 whitespace-nowrap text-base leading-relaxed text-paper-dim max-md:whitespace-normal md:text-lg">
+          역사와 문화의 기억을 미래의 예술로 창조하려는 ㈜새두레는 다음과 같은 프로젝트들을 구상하고 있다.
         </p>
 
         {/* 01 — Baekgang Manyeop */}
         <article className="mt-16 grid overflow-hidden rounded-lg border border-line bg-ink-soft md:grid-cols-2">
           <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[26rem]">
             <Image
-              src="/images/baekgang/baekgang-13.jpg"
+              src="/images/baekgang/baekgang-13.webp"
               alt="승리의 깃발 아래 백마 위에서 검을 치켜든 백제 장군의 위풍당당한 모습 컨셉아트"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -133,7 +132,7 @@ export default function Projects() {
           </div>
           <div className="relative aspect-[4/3] md:order-2 md:aspect-auto md:min-h-[26rem]">
             <Image
-              src="/images/majigut/majigut-01.jpg"
+              src="/images/majigut/majigut-01.webp"
               alt="불꽃이 이글거리는 배경 앞에서 화려한 황금 관과 갑주를 입은 여신 캐릭터가 정면을 응시하는 마지굿 컨셉아트"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
