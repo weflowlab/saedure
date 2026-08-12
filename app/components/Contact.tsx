@@ -22,10 +22,6 @@ export default function Contact() {
           이메일 문의
         </a>
 
-        <p className="mt-6 text-base tracking-[0.08em] text-paper-dim md:text-lg">
-          yizonggu@naver.com
-        </p>
-
         <p className="mt-10 text-sm tracking-[0.24em] text-paper-faint">
           saedure.com
         </p>

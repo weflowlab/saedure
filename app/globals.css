@@ -39,6 +39,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* 모바일에서 좌우 스와이프 시 가로 스크롤(흰 여백) 방지 */
+  overflow-x: clip;
 }
 
 body {
@@ -49,6 +51,7 @@ body {
   /* 한글 줄바꿈을 단어(어절) 단위로 — 단어 중간에서 잘리지 않게 */
   word-break: keep-all;
   overflow-wrap: break-word;
+  overflow-x: clip;
 }
 
 ::selection {

@@ -196,7 +196,8 @@ export default function Partnership() {
         {/* THREE WORLDS, ONE STAGE */}
         <div className="mt-24 md:mt-32">
           <p className="text-center font-serif text-2xl font-bold tracking-[0.12em] text-paper md:text-4xl">
-            THREE WORLDS, ONE STAGE
+            THREE WORLDS,
+            <br className="md:hidden" /> ONE STAGE
           </p>
           <div
             aria-hidden

@@ -17,7 +17,7 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
         {/* 뒷물결 (느리게) */}
-        <div className="absolute bottom-0 left-0 h-[76%] w-[200%] [animation:hero-bob_9s_ease-in-out_infinite] origin-bottom">
+        <div className="absolute bottom-0 left-0 h-[90%] w-[200%] md:h-[76%] [animation:hero-bob_9s_ease-in-out_infinite] origin-bottom">
           <div className="h-full w-full [animation:hero-drift_22s_linear_infinite]">
             <svg
               className="h-full w-full"
@@ -41,7 +41,7 @@ export default function Hero() {
         </div>
 
         {/* 중간 물결 */}
-        <div className="absolute bottom-0 left-0 h-[76%] w-[200%] [animation:hero-bob_7s_ease-in-out_1.4s_infinite] origin-bottom">
+        <div className="absolute bottom-0 left-0 h-[90%] w-[200%] md:h-[76%] [animation:hero-bob_7s_ease-in-out_1.4s_infinite] origin-bottom">
           <div className="h-full w-full [animation:hero-drift_14s_linear_infinite]">
             <svg
               className="h-full w-full"
@@ -71,7 +71,7 @@ export default function Hero() {
         </div>
 
         {/* 앞물결 (빠르게, 진한 주황) */}
-        <div className="absolute bottom-0 left-0 h-[76%] w-[200%] [animation:hero-bob_5.5s_ease-in-out_0.7s_infinite] origin-bottom">
+        <div className="absolute bottom-0 left-0 h-[90%] w-[200%] md:h-[76%] [animation:hero-bob_5.5s_ease-in-out_0.7s_infinite] origin-bottom">
           <div className="h-full w-full [animation:hero-drift_9s_linear_infinite]">
             <svg
               className="h-full w-full"
@@ -102,7 +102,7 @@ export default function Hero() {
 
         {/* 빛 번짐 + 반짝이 (고정 오버레이) */}
         <svg
-          className="absolute bottom-0 left-0 h-[68%] w-full"
+          className="absolute bottom-0 left-0 h-[80%] w-full md:h-[68%]"
           viewBox="0 0 1440 680"
           preserveAspectRatio="none"
           fill="none"
@@ -186,10 +186,11 @@ export default function Hero() {
 
         {/* Copy */}
         <p className="mt-10 max-w-3xl font-serif text-xl leading-relaxed text-paper md:text-2xl">
-          History into Future — 역사와 문화의 기억을 미래의 예술로
+          History into Future{" "}
+          <br className="md:hidden" />— 역사와 문화의 기억을 미래의 예술로
         </p>
         <p className="mt-6 max-w-4xl text-base leading-relaxed text-paper-dim md:text-lg">
-          전통과 첨단기술, 역사와 미래, 예술과 과학이 서로 만나
+          전통과 첨단기술, 역사와 미래, 예술과 과학이 서로 만나{" "}
           <br className="hidden md:block" />
           새로운 공연예술과 문화콘텐츠를 창조하는 것, 그것이 ㈜새두레가 추구하는 길입니다.
         </p>

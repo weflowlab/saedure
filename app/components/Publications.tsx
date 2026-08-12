@@ -224,11 +224,11 @@ export default function Publications() {
             FROM RESEARCH TO PERFORMANCE
           </p>
 
-          <ol className="mt-10 flex flex-col items-center gap-4 md:flex-row md:justify-center md:gap-5">
+          <ol className="mt-10 flex flex-row flex-wrap items-center justify-center gap-3 md:gap-5">
             {flow.map((step, i) => (
-              <li key={step} className="flex items-center gap-4 md:gap-5">
+              <li key={step} className="flex items-center gap-3 md:gap-5">
                 <span
-                  className={`whitespace-nowrap border px-5 py-3 font-serif text-base font-bold md:text-lg ${
+                  className={`whitespace-nowrap border px-4 py-2.5 font-serif text-base font-bold md:px-5 md:py-3 md:text-lg ${
                     i === flow.length - 1
                       ? "border-brand text-brand-soft"
                       : "border-line-strong text-paper"

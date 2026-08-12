@@ -67,7 +67,7 @@ export default function Baekgang() {
             싸움을 이어갔고, 백성들의 가슴에도 꺼지지 않는 부흥의 불씨가 남아
             있었다.
           </p>
-          <p className="!my-10 whitespace-nowrap font-serif text-lg font-bold text-paper md:text-xl">
+          <p className="!my-10 whitespace-nowrap font-serif text-lg font-bold text-paper max-md:whitespace-normal md:text-xl">
             《백강만엽(白江萬葉)》은 바로 그 순간에서 시작된다.
           </p>
           <p>

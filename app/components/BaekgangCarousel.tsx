@@ -101,8 +101,9 @@ export default function BaekgangCarousel() {
     return () => clearTimeout(timer);
   }, [vIndex]);
 
-  // 한 줄에 6개, 현재 썸네일이 항상 정중앙 (앞뒤로 한 벌씩 복제해 무한루프)
-  const thumbWidth = (stripWidth - 5 * THUMB_GAP) / 6;
+  // 한 줄에 6개(모바일 3개), 현재 썸네일이 항상 정중앙 (앞뒤로 한 벌씩 복제해 무한루프)
+  const visible = stripWidth > 0 && stripWidth < 560 ? 3 : 6;
+  const thumbWidth = (stripWidth - (visible - 1) * THUMB_GAP) / visible;
   const stripOffset =
     stripWidth / 2 - ((vIndex + N) * (thumbWidth + THUMB_GAP) + thumbWidth / 2);
   const positions = Array.from({ length: 3 * N }, (_, i) => i - N);
