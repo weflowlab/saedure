@@ -1,26 +1,85 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light warm theme. NOTE: 토큰 이름은 역할 기준 —
+     ink = 페이지 배경(ground), paper = 글자색(text). */
+  --ink: #fdfbf7;
+  --ink-soft: #f6f0e6;
+  --ink-raise: #efe6d8;
+  /* Text */
+  --paper: #201914;
+  --paper-dim: #5c4f43;
+  --paper-faint: #776955;
+  /* Brand */
+  --brand: #d6222a; /* SaeDuRe logo red */
+  --brand-soft: #b41c23;
+  --gold: #82611f;
+  --gold-soft: #a97e2f;
+  /* Hairlines */
+  --line: rgba(32, 25, 20, 0.12);
+  --line-strong: rgba(32, 25, 20, 0.26);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-raise: var(--ink-raise);
+  --color-paper: var(--paper);
+  --color-paper-dim: var(--paper-dim);
+  --color-paper-faint: var(--paper-faint);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --font-sans: "Noto Sans KR Variable", system-ui, sans-serif;
+  --font-serif: "Noto Serif KR Variable", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "Noto Sans KR Variable", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--brand);
+  color: #fff;
+}
+
+/* Shared section rhythm */
+.section-shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.5rem;
+}
+@media (min-width: 768px) {
+  .section-shell {
+    padding-inline: 3rem;
+  }
+}
+
+/* Section eyebrow label: small red overline + tracking */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+.eyebrow::before {
+  content: "";
+  width: 2.5rem;
+  height: 1px;
+  background: var(--brand);
 }
