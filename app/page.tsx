@@ -1,4 +1,5 @@
 import Header from "./components/Header";
+import ScrollReveal from "./components/ScrollReveal";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Projects from "./components/Projects";
@@ -12,6 +13,7 @@ export default function Home() {
   return (
     <div id="top">
       <Header />
+      <ScrollReveal />
       <main>
         <Hero />
         <About />
