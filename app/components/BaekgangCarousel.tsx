@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const slides = [
   {
@@ -83,12 +83,19 @@ export default function BaekgangCarousel() {
     setVIndex((v) => v + delta);
   };
 
-  // 스트립 폭 측정 (리사이즈 대응)
-  useEffect(() => {
-    const measure = () => setStripWidth(stripRef.current?.clientWidth ?? 0);
+  // 스트립 폭 측정 (첫 페인트 전 + 리사이즈 대응)
+  useLayoutEffect(() => {
+    const strip = stripRef.current;
+    if (!strip) return;
+    const measure = () => setStripWidth(strip.clientWidth);
     measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(strip);
     window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, []);
 
   // 복제 구간으로 넘어갔으면, 이동이 끝난 뒤 애니메이션 없이 원위치로 스냅
@@ -206,8 +213,12 @@ export default function BaekgangCarousel() {
                   setAnimate(true);
                   setVIndex(p);
                 }}
-                style={{ width: thumbWidth > 0 ? thumbWidth : undefined }}
-                className={`relative aspect-[3/2] shrink-0 cursor-pointer overflow-hidden rounded-md transition-all ${
+                style={
+                  thumbWidth > 0
+                    ? { width: thumbWidth, height: (thumbWidth * 2) / 3 }
+                    : undefined
+                }
+                className={`relative h-16 w-24 shrink-0 cursor-pointer overflow-hidden rounded-md transition-all ${
                   active
                     ? "ring-2 ring-brand ring-offset-2 ring-offset-ink"
                     : "opacity-60 hover:opacity-100"

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Fragment } from "react";
 
 const featuredBook = {
   title: "SOUNDING KOREA",
@@ -226,22 +227,28 @@ export default function Publications() {
 
           <ol className="mt-10 flex flex-row flex-wrap items-center justify-center gap-3 md:gap-5">
             {flow.map((step, i) => (
-              <li key={step} className="flex items-center gap-3 md:gap-5">
-                <span
-                  className={`whitespace-nowrap border px-4 py-2.5 font-serif text-base font-bold md:px-5 md:py-3 md:text-lg ${
-                    i === flow.length - 1
-                      ? "border-brand text-brand-soft"
-                      : "border-line-strong text-paper"
-                  }`}
-                >
-                  {step}
-                </span>
-                {i < flow.length - 1 ? (
-                  <span aria-hidden className="text-paper-faint">
-                    →
+              <Fragment key={step}>
+                <li className="flex items-center gap-3 md:gap-5">
+                  <span
+                    className={`whitespace-nowrap border px-4 py-2.5 font-serif text-base font-bold md:px-5 md:py-3 md:text-lg ${
+                      i === flow.length - 1
+                        ? "border-brand text-brand-soft"
+                        : "border-line-strong text-paper"
+                    }`}
+                  >
+                    {step}
                   </span>
+                  {i < flow.length - 1 ? (
+                    <span aria-hidden className="text-paper-faint">
+                      →
+                    </span>
+                  ) : null}
+                </li>
+                {/* 모바일: 창작 다음에서 강제 줄바꿈 → 위 3개, 아래 2개 */}
+                {i === 2 ? (
+                  <li aria-hidden className="basis-full md:hidden" />
                 ) : null}
-              </li>
+              </Fragment>
             ))}
           </ol>
 

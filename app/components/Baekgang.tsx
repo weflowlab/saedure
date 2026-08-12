@@ -68,7 +68,9 @@ export default function Baekgang() {
             있었다.
           </p>
           <p className="!my-10 whitespace-nowrap font-serif text-lg font-bold text-paper max-md:whitespace-normal md:text-xl">
-            《백강만엽(白江萬葉)》은 바로 그 순간에서 시작된다.
+            《백강만엽(白江萬葉)》은{" "}
+            <br className="md:hidden" />
+            바로 그 순간에서 시작된다.
           </p>
           <p>
             백제의 땅에서는 만담이와 탈춤패가 절망에 빠진 백성과 병사들에게

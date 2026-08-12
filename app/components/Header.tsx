@@ -24,10 +24,14 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // 새로고침 시 항상 맨 위에서 시작
+  // 새로고침 시 항상 맨 위에서 시작 (#baekgang 같은 해시가 남아 있으면 제거)
   useEffect(() => {
     window.history.scrollRestoration = "manual";
+    if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
     window.scrollTo(0, 0);
+    requestAnimationFrame(() => window.scrollTo(0, 0));
   }, []);
 
   useEffect(() => {
