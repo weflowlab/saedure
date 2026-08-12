@@ -56,7 +56,7 @@ export default function About() {
           />
           <div>
             <p className="font-serif text-6xl font-bold leading-none text-brand md:text-8xl">
-              2026
+              2025
             </p>
             <p className="mt-4 text-sm tracking-[0.2em] text-paper-dim">
               ㈜새두레
