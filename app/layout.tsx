@@ -8,9 +8,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "새두레 SaeDuRe | History into Future",
-  description:
-    "㈜새두레는 한국의 역사와 문화유산을 AI·XR 등 첨단기술과 결합해 미래의 공연예술로 창조하는 문화기업입니다. 백강만엽, 마지굿 등 융복합 공연콘텐츠를 만듭니다.",
+  title: "새두레 SAE DU RE",
+  description: "History into Future — 역사와 문화의 기억을 미래의 예술로",
   keywords: [
     "새두레",
     "SaeDuRe",
@@ -20,9 +19,8 @@ export const metadata: Metadata = {
     "융복합 공연예술",
   ],
   openGraph: {
-    title: "새두레 SaeDuRe | History into Future",
-    description:
-      "역사와 문화의 기억을 미래의 예술로 — AI·XR 융복합 공연예술 기업 새두레",
+    title: "새두레 SAE DU RE",
+    description: "History into Future — 역사와 문화의 기억을 미래의 예술로",
     locale: "ko_KR",
     type: "website",
   },
