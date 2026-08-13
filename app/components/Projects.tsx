@@ -47,13 +47,13 @@ export default function Projects() {
 
         {/* 01 — Baekgang Manyeop */}
         <article className="mt-16 grid overflow-hidden rounded-lg border border-line bg-ink-soft md:grid-cols-2">
-          <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[26rem]">
+          <div className="relative aspect-[3/4] bg-ink-raise sm:aspect-[4/3] md:aspect-auto md:min-h-[26rem]">
             <Image
               src="/images/baekgang/baekgang-13.webp"
-              alt="승리의 깃발 아래 백마 위에서 검을 치켜든 백제 장군의 위풍당당한 모습 컨셉아트"
+              alt="한복 차림의 여인과 꽃, 부채가 어우러진 민화풍 백강만엽 COMING SOON 포스터 — AI·XR 기반 대형 융복합 공연"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
+              className="object-contain"
             />
           </div>
           <div className="flex flex-col justify-center p-8 md:p-12">
