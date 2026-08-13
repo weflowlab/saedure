@@ -186,6 +186,58 @@ export default function About() {
             </div>
           </div>
         </div>
+
+        {/* Archive — 새두레가 걸어온 길 */}
+        <div className="mt-20 border-t border-line pt-14 md:mt-24 md:pt-16">
+          <p className="eyebrow">Archive</p>
+          <h3 className="mt-4 font-serif text-2xl font-bold md:text-3xl">
+            반세기의 기록
+          </h3>
+          <div className="mt-10 grid gap-8 sm:grid-cols-3">
+            <figure>
+              <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-line bg-ink-soft">
+                <Image
+                  src="/images/archive/olympics-1988.webp"
+                  alt="한복을 입은 무용수가 춤추는 제24회 서울올림픽대회 폐회식 프로그램 표지, 1988년 10월 2일"
+                  fill
+                  sizes="(min-width: 640px) 33vw, 100vw"
+                  className="object-contain"
+                />
+              </div>
+              <figcaption className="mt-3 text-base leading-relaxed text-paper-dim">
+                제24회 서울올림픽대회 폐회식 프로그램, 1988
+              </figcaption>
+            </figure>
+            <figure>
+              <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-line bg-ink-soft">
+                <Image
+                  src="/images/archive/haneul-1994.webp"
+                  alt="동학 100주년 기념 서사총체음악 '하늘에 묻어버린 노래' 공연 포스터, 대본 김민기·이종구, 작곡 이종구, 1994년 예술의전당 오페라극장"
+                  fill
+                  sizes="(min-width: 640px) 33vw, 100vw"
+                  className="object-contain"
+                />
+              </div>
+              <figcaption className="mt-3 text-base leading-relaxed text-paper-dim">
+                서사총체음악 《하늘에 묻어버린 노래》 포스터, 1994 예술의전당
+              </figcaption>
+            </figure>
+            <figure>
+              <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-line bg-ink-soft">
+                <Image
+                  src="/images/archive/score-manuscript.webp"
+                  alt="국악기와 서양 악기, 신디사이저 편성이 함께 적힌 이종구 자필 오케스트라 총보"
+                  fill
+                  sizes="(min-width: 640px) 33vw, 100vw"
+                  className="object-contain"
+                />
+              </div>
+              <figcaption className="mt-3 text-base leading-relaxed text-paper-dim">
+                이종구 자필 오케스트라 총보 — 국악과 양악, 전자악기의 만남
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
   );

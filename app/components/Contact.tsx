@@ -16,7 +16,7 @@ export default function Contact() {
         </p>
 
         <a
-          href="mailto:yizonggu@naver.com"
+          href="mailto:mazigut@gmail.com"
           className="mt-14 inline-block border border-brand bg-brand px-10 py-4 text-base font-semibold tracking-[0.2em] text-white transition-colors hover:bg-transparent hover:text-brand-soft md:mt-16 md:px-14 md:py-5 md:text-lg"
         >
           이메일 문의

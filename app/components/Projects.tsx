@@ -129,6 +129,13 @@ export default function Projects() {
               </span>{" "}
               2030 INTERNATIONAL TOUR
             </p>
+            <a
+              href="#majigut"
+              className="mt-6 inline-flex items-center gap-2 text-base font-semibold text-brand-soft transition-colors hover:text-paper"
+            >
+              마지굿 자세히 보기
+              <span aria-hidden>→</span>
+            </a>
           </div>
           <div className="relative aspect-[4/3] md:order-2 md:aspect-auto md:min-h-[26rem]">
             <Image

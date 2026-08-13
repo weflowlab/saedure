@@ -4,6 +4,7 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import Projects from "./components/Projects";
 import Baekgang from "./components/Baekgang";
+import Majigut from "./components/Majigut";
 import Partnership from "./components/Partnership";
 import Publications from "./components/Publications";
 import Contact from "./components/Contact";
@@ -19,6 +20,7 @@ export default function Home() {
         <About />
         <Projects />
         <Baekgang />
+        <Majigut />
         <Partnership />
         <Publications />
         <Contact />

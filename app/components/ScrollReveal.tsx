@@ -7,7 +7,7 @@ import { useEffect } from "react";
 export default function ScrollReveal() {
   useEffect(() => {
     const targets = document.querySelectorAll<HTMLElement>(
-      "main section .section-shell"
+      "main section .section-shell, main section figure"
     );
     if (targets.length === 0) return;
 

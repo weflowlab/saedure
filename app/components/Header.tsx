@@ -4,10 +4,8 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const NAV_ITEMS = [
-  { label: "홈", en: "HOME" },
   { label: "새두레의 뿌리", en: "ABOUT SAEDURE" },
   { label: "프로젝트", en: "PROJECTS" },
-  { label: "백강만엽", en: "BAEKGANG MANYEOP" },
   { label: "협업체계", en: "PARTNERSHIP" },
   { label: "출판물", en: "PUBLICATIONS" },
   { label: "문의", en: "CONTACT" },
