@@ -27,9 +27,38 @@ export default function Footer() {
             </a>
           </div>
         </div>
-        <p className="text-xs uppercase tracking-[0.22em] text-paper-faint">
-          © 2026 SaeDuRe. All rights reserved.
-        </p>
+        <div className="flex flex-col items-start gap-3 md:items-end">
+          <p className="text-xs uppercase tracking-[0.22em] text-paper-faint">
+            © 2026 SaeDuRe. All rights reserved.
+          </p>
+          <a
+            href="https://weflowlab.kr/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 transition-colors hover:border-brand"
+          >
+            <span className="text-xs text-paper-faint transition-colors group-hover:text-brand">
+              홈페이지 제작
+            </span>
+            <span className="text-xs font-semibold tracking-[0.14em] text-paper-dim transition-colors group-hover:text-brand">
+              WEFLOW
+            </span>
+            <svg
+              viewBox="0 0 24 24"
+              className="h-3.5 w-3.5 text-paper-faint transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden
+            >
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <path d="M15 3h6v6" />
+              <path d="M10 14L21 3" />
+            </svg>
+          </a>
+        </div>
       </div>
     </footer>
   );
