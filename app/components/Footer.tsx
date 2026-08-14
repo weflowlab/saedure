@@ -3,7 +3,7 @@ import Image from "next/image";
 export default function Footer() {
   return (
     <footer className="border-t border-line bg-ink-soft">
-      <div className="section-shell flex flex-col items-start gap-8 py-14 md:flex-row md:items-center md:justify-between md:py-16">
+      <div className="section-shell flex min-h-44 flex-col items-center justify-center gap-8 py-14 md:min-h-48 md:flex-row md:justify-between md:py-16">
         <div className="flex items-center gap-4">
           <Image
             src="/images/general/logo.webp"
@@ -27,7 +27,7 @@ export default function Footer() {
             </a>
           </div>
         </div>
-        <div className="flex flex-col items-start gap-3 md:items-end">
+        <div className="flex flex-col items-center justify-center gap-3 md:items-end">
           <p className="text-xs uppercase tracking-[0.22em] text-paper-faint">
             © 2026 SaeDuRe. All rights reserved.
           </p>
@@ -35,17 +35,13 @@ export default function Footer() {
             href="https://weflowlab.kr/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 transition-colors hover:border-brand"
+            className="group inline-flex items-center gap-2.5 rounded-full border border-brand bg-brand px-5 py-2.5 text-white transition-colors hover:border-brand-soft hover:bg-brand-soft"
           >
-            <span className="text-xs text-paper-faint transition-colors group-hover:text-brand">
-              홈페이지 제작
-            </span>
-            <span className="text-xs font-semibold tracking-[0.14em] text-paper-dim transition-colors group-hover:text-brand">
-              WEFLOW
-            </span>
+            <span className="text-sm">홈페이지 제작</span>
+            <span className="text-sm font-bold tracking-[0.14em]">WEFLOW</span>
             <svg
               viewBox="0 0 24 24"
-              className="h-3.5 w-3.5 text-paper-faint transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
+              className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
