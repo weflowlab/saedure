@@ -64,8 +64,26 @@ const worlds = [
 
 export default function Partnership() {
   return (
-    <section id="partners" className="border-t border-line py-24 md:py-32">
-      <div className="section-shell">
+    <section
+      id="partners"
+      className="relative overflow-hidden border-t border-line py-24 md:py-32"
+    >
+      {/* XR 공연 무대 텍스처 — 흑백으로 옅게 */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-[26rem] select-none md:h-[34rem]"
+      >
+        <Image
+          src="/images/bg/xr-stage.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover opacity-[0.1] grayscale"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-transparent to-ink" />
+      </div>
+
+      <div className="section-shell relative">
         <p className="eyebrow">Partnership &amp; Collaboration</p>
         <h2 className="mt-4 font-serif text-3xl font-bold md:text-5xl">
           협업 체계

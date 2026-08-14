@@ -20,8 +20,37 @@ const conceptArt = [
 
 export default function Majigut() {
   return (
-    <section id="majigut" className="border-t border-line py-24 md:py-32">
-      <div className="section-shell">
+    <section
+      id="majigut"
+      className="relative overflow-hidden border-t border-line py-24 md:py-32"
+    >
+      {/* 공연 실황 텍스처 — 흑백으로 옅게 */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-[26rem] select-none md:h-[34rem]"
+      >
+        <div className="absolute inset-y-0 left-0 w-1/2">
+          <Image
+            src="/images/performance/performance-04.webp"
+            alt=""
+            fill
+            sizes="50vw"
+            className="object-cover opacity-[0.09] grayscale"
+          />
+        </div>
+        <div className="absolute inset-y-0 right-0 w-1/2">
+          <Image
+            src="/images/performance/performance-06.webp"
+            alt=""
+            fill
+            sizes="50vw"
+            className="object-cover opacity-[0.09] grayscale"
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-transparent to-ink" />
+      </div>
+
+      <div className="section-shell relative">
         <p className="eyebrow">Majigut 迎鼓</p>
         <h2 className="mt-4 font-serif text-3xl font-bold md:text-5xl">
           마지굿 <span className="text-paper-dim">迎鼓</span>

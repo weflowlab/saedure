@@ -91,8 +91,25 @@ const flow = ["연구", "해석", "창작", "공연", "글로벌 콘텐츠"];
 
 export default function Publications() {
   return (
-    <section id="publications" className="border-t border-line py-24 md:py-32">
-      <div className="section-shell">
+    <section
+      id="publications"
+      className="relative overflow-hidden border-t border-line py-24 md:py-32"
+    >
+      {/* 전통 악기·인물 실루엣 버스트 장식 (흰 배경은 multiply로 크림에 녹아듦) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-24 top-10 hidden w-[30rem] mix-blend-multiply opacity-70 md:block"
+      >
+        <Image
+          src="/images/bg/burst.webp"
+          alt=""
+          width={794}
+          height={595}
+          className="h-auto w-full"
+        />
+      </div>
+
+      <div className="section-shell relative">
         <p className="eyebrow">Publications</p>
         <h2 className="mt-4 font-serif text-3xl font-bold md:text-5xl">
           출판물

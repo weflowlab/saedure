@@ -13,14 +13,31 @@ const NAV_ITEMS = [
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
+  // 스크롤이 멈추면 헤더가 올라가고, 다시 움직이면 내려온다 (페이지 상단에서는 항상 표시)
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    let timer: ReturnType<typeof setTimeout>;
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      setHidden(false);
+      clearTimeout(timer);
+      if (window.scrollY > 160 && !menuOpen) {
+        timer = setTimeout(() => setHidden(true), 1400);
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (menuOpen) setHidden(false);
+  }, [menuOpen]);
 
   // 새로고침 시 항상 맨 위에서 시작 (#baekgang 같은 해시가 남아 있으면 제거)
   useEffect(() => {
@@ -39,12 +56,13 @@ export default function Header() {
     };
   }, [menuOpen]);
 
+  // 스크롤 전에는 남색 히어로 위라 밝은 글자, 스크롤 후에는 밝은 배경 위라 어두운 글자
+  const onDark = !scrolled;
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled
-          ? "border-b border-line bg-ink/90 backdrop-blur"
-          : "border-b border-transparent bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 bg-transparent transition-all duration-300 ${
+        hidden ? "-translate-y-full" : "translate-y-0"
       }`}
     >
       <div className="section-shell flex h-16 items-center justify-between md:h-20">
@@ -62,10 +80,18 @@ export default function Header() {
             className="h-10 w-auto shrink-0"
           />
           <span className="flex items-baseline gap-2">
-            <span className="font-serif text-xl font-bold tracking-tight text-brand">
+            <span
+              className={`font-serif text-xl font-bold tracking-tight transition-colors ${
+                onDark ? "text-white" : "text-brand"
+              }`}
+            >
               새두레
             </span>
-            <span className="hidden text-[0.65rem] font-medium uppercase tracking-[0.22em] text-paper-faint sm:inline">
+            <span
+              className={`hidden text-[0.65rem] font-medium uppercase tracking-[0.22em] transition-colors sm:inline ${
+                onDark ? "text-white/60" : "text-paper-faint"
+              }`}
+            >
               SaeDuRe
             </span>
           </span>
@@ -79,14 +105,26 @@ export default function Header() {
               className="flex flex-col items-center gap-0.5 whitespace-nowrap"
             >
               <span className="flex items-baseline gap-1.5">
-                <span className="text-[0.65rem] font-semibold tracking-[0.12em] text-brand">
+                <span
+                  className={`text-[0.65rem] font-semibold tracking-[0.12em] transition-colors ${
+                    onDark ? "text-[#ff9e3d]" : "text-brand"
+                  }`}
+                >
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="text-base font-medium text-paper-dim">
+                <span
+                  className={`text-base font-medium transition-colors ${
+                    onDark ? "text-white/90" : "text-paper-dim"
+                  }`}
+                >
                   {item.label}
                 </span>
               </span>
-              <span className="text-[0.6rem] font-medium uppercase tracking-[0.14em] text-paper-faint">
+              <span
+                className={`text-[0.6rem] font-medium uppercase tracking-[0.14em] transition-colors ${
+                  onDark ? "text-white/50" : "text-paper-faint"
+                }`}
+              >
                 {item.en}
               </span>
             </span>
@@ -103,17 +141,17 @@ export default function Header() {
         >
           <span className="relative block h-3.5 w-6">
             <span
-              className={`absolute left-0 top-0 block h-px w-6 bg-paper transition-transform duration-300 ${
+              className={`absolute left-0 top-0 block h-px w-6 transition-transform duration-300 ${menuOpen || !onDark ? "bg-paper" : "bg-white"} ${
                 menuOpen ? "top-1/2 -translate-y-1/2 rotate-45" : ""
               }`}
             />
             <span
-              className={`absolute left-0 top-1/2 block h-px w-6 -translate-y-1/2 bg-paper transition-opacity duration-300 ${
+              className={`absolute left-0 top-1/2 block h-px w-6 -translate-y-1/2 transition-opacity duration-300 ${menuOpen || !onDark ? "bg-paper" : "bg-white"} ${
                 menuOpen ? "opacity-0" : "opacity-100"
               }`}
             />
             <span
-              className={`absolute bottom-0 left-0 block h-px w-6 bg-paper transition-transform duration-300 ${
+              className={`absolute bottom-0 left-0 block h-px w-6 transition-transform duration-300 ${menuOpen || !onDark ? "bg-paper" : "bg-white"} ${
                 menuOpen ? "bottom-1/2 translate-y-1/2 -rotate-45" : ""
               }`}
             />
