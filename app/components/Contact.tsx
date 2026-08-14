@@ -4,17 +4,20 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden border-t border-line bg-[#01020e] py-28 md:py-40"
+      className="relative overflow-hidden border-t border-line bg-[#01020e] py-9 md:py-[122px]"
     >
-      {/* 우주에서 본 지구 배경 — 일출 광원이 섹션 가운데 오도록 */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
+      {/* 우주에서 본 지구 배경 — 이미지 영역을 위로 76px 확장해 광원을 올리되
+          하단에 틈(검은 라인)이 생기지 않게 한다 */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 -top-[76px] bottom-0"
+      >
         <Image
           src="/images/bg/earth.webp"
           alt=""
           fill
           sizes="100vw"
-          className="object-cover opacity-90"
-          style={{ objectPosition: "calc(50% - 38px) calc(50% - 38px)" }}
+          className="object-cover opacity-90 object-[calc(50%_-_21px)_50%] md:object-[calc(50%_-_37px)_50%]"
         />
         {/* 글자 가독성용 어두운 그라데이션 */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/35 to-black/30" />

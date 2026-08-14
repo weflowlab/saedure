@@ -49,21 +49,16 @@ export default function Header() {
     requestAnimationFrame(() => window.scrollTo(0, 0));
   }, []);
 
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [menuOpen]);
 
-  // 스크롤 전에는 남색 히어로 위라 밝은 글자, 스크롤 후에는 밝은 배경 위라 어두운 글자
-  const onDark = !scrolled;
+  // 스크롤 전에는 남색 히어로 위라 밝은 글자, 스크롤 후에는 밝은 배경 위라 어두운 글자.
+  // 모바일 메뉴가 열리면 밝은 오버레이 위이므로 항상 기존(어두운) 색.
+  const onDark = !scrolled && !menuOpen;
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 bg-transparent transition-all duration-300 ${
-        hidden ? "-translate-y-full" : "translate-y-0"
-      }`}
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        menuOpen ? "bg-ink" : "bg-transparent"
+      } ${hidden ? "-translate-y-full" : ""}`}
     >
       <div className="section-shell flex h-16 items-center justify-between md:h-20">
         <button
@@ -159,31 +154,28 @@ export default function Header() {
         </button>
       </div>
 
-      {/* Mobile fullscreen overlay (표시용, 클릭 이동 없음) */}
+      {/* Mobile dropdown menu bar (표시용, 클릭 이동 없음) */}
       <div
-        className={`fixed inset-0 z-40 flex flex-col bg-ink transition-opacity duration-300 md:hidden ${
-          menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
+        className={`overflow-hidden bg-ink transition-all duration-300 md:hidden ${
+          menuOpen ? "max-h-96 border-b border-line" : "max-h-0"
         }`}
       >
-        <nav className="section-shell flex flex-1 flex-col justify-center gap-2">
+        <nav className="section-shell flex flex-col py-2">
           {NAV_ITEMS.map((item, index) => (
             <span
               key={item.label}
-              className="border-b border-line py-4 font-serif text-2xl text-paper"
+              className="flex items-baseline gap-3 border-b border-line py-3.5 font-serif text-lg text-paper last:border-b-0"
             >
-              <span className="mr-4 text-xs font-semibold tracking-[0.28em] text-brand">
+              <span className="text-xs font-semibold tracking-[0.28em] text-brand">
                 {String(index + 1).padStart(2, "0")}
               </span>
               {item.label}
-              <span className="ml-3 text-xs uppercase tracking-[0.14em] text-paper-faint">
+              <span className="ml-auto text-[0.65rem] uppercase tracking-[0.14em] text-paper-faint">
                 {item.en}
               </span>
             </span>
           ))}
         </nav>
-        <p className="section-shell pb-10 text-xs uppercase tracking-[0.28em] text-paper-faint">
-          SaeDuRe Performing Arts
-        </p>
       </div>
     </header>
   );

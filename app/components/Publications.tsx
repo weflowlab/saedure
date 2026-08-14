@@ -98,7 +98,7 @@ export default function Publications() {
       {/* 전통 악기·인물 실루엣 버스트 장식 (흰 배경은 multiply로 크림에 녹아듦) */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-24 top-10 hidden w-[30rem] mix-blend-multiply opacity-70 md:block"
+        className="pointer-events-none absolute -right-14 top-6 w-[15rem] mix-blend-multiply opacity-70 md:-right-24 md:top-10 md:w-[30rem]"
       >
         <Image
           src="/images/bg/burst.webp"
