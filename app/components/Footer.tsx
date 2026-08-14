@@ -35,7 +35,7 @@ export default function Footer() {
             href="https://weflowlab.kr/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2.5 rounded-full border border-brand bg-brand px-5 py-2.5 text-white transition-colors hover:border-brand-soft hover:bg-brand-soft"
+            className="group mt-6 inline-flex items-center gap-2.5 rounded-full border border-brand bg-brand px-5 py-2.5 text-white transition-colors hover:border-brand-soft hover:bg-brand-soft md:mt-0"
           >
             <span className="text-sm">홈페이지 제작</span>
             <span className="text-sm font-bold tracking-[0.14em]">WEFLOW</span>
