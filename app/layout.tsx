@@ -19,6 +19,12 @@ export const metadata: Metadata = {
     "AI XR 공연",
     "융복합 공연예술",
   ],
+  verification: {
+    google: "urbAT-36-3exYxBFBNlQuQv1Q1lYqd22SgBgVagcNXw",
+    other: {
+      "naver-site-verification": "d5a90e396b127f484b214d751703938c7e130f7a",
+    },
+  },
   openGraph: {
     title: "새두레 SAE DU RE",
     description: "History into Future — 역사와 문화의 기억을 미래의 예술로",
