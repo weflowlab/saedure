@@ -78,7 +78,7 @@ export default function Partnership() {
           alt=""
           fill
           sizes="100vw"
-          className="object-cover opacity-[0.1] grayscale"
+          className="object-cover opacity-[0.26] grayscale"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-transparent to-ink" />
       </div>

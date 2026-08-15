@@ -45,7 +45,7 @@ export default function Contact() {
         </a>
 
         <p className="mt-10 text-sm tracking-[0.24em] text-white/60">
-          saedure.com
+          mazigut.com
         </p>
       </div>
     </section>

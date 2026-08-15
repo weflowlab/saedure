@@ -18,7 +18,7 @@ export default function About() {
             alt=""
             fill
             sizes="50vw"
-            className="object-cover opacity-[0.13] grayscale"
+            className="object-cover opacity-[0.36] grayscale"
           />
         </div>
         <div className="absolute inset-y-0 right-0 w-1/2">
@@ -27,7 +27,7 @@ export default function About() {
             alt=""
             fill
             sizes="50vw"
-            className="object-cover opacity-[0.13] grayscale"
+            className="object-cover opacity-[0.36] grayscale"
           />
         </div>
         {/* Fade the texture into the cream ground so text stays crisp */}

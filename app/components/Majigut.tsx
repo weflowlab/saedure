@@ -35,7 +35,7 @@ export default function Majigut() {
             alt=""
             fill
             sizes="50vw"
-            className="object-cover opacity-[0.09] grayscale"
+            className="object-cover opacity-[0.3] grayscale"
           />
         </div>
         <div className="absolute inset-y-0 right-0 w-1/2">
@@ -44,7 +44,7 @@ export default function Majigut() {
             alt=""
             fill
             sizes="50vw"
-            className="object-cover opacity-[0.09] grayscale"
+            className="object-cover opacity-[0.3] grayscale"
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-transparent to-ink" />

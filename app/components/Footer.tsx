@@ -20,10 +20,10 @@ export default function Footer() {
               </span>
             </p>
             <a
-              href="https://saedure.com"
+              href="https://mazigut.com"
               className="text-base text-paper-dim transition-colors hover:text-brand"
             >
-              saedure.com
+              mazigut.com
             </a>
           </div>
         </div>
